@@ -3,26 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>POISON 안내 문서 / Documents</title>
+<title>로쿠스타 / Locusta 안내 문서 / Documents</title>
 <style>
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,sans-serif;line-height:1.65;font-size:16px;overflow-wrap:break-word}
-main{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem}
-nav{font-size:.9rem;margin-bottom:1rem}
-nav a{margin-right:1rem}
-h1{font-size:1.6rem;line-height:1.3}
-h2{font-size:1.3rem;margin-top:2rem}
-h3{font-size:1.1rem;margin-top:1.5rem}
-blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:3px solid #999}
-.table-wrap{overflow-x:auto;margin:1rem 0}
+:root{color-scheme:dark;--bg:#15110f;--panel:#1e1815;--text:#ebe3d6;--gold:#e0bb78;--blood:#ec8c83;--blood-line:#8c2a25;--line:#4a3f36}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,sans-serif;line-height:1.8;font-size:1rem;overflow-wrap:break-word;word-break:keep-all}
+main{max-width:70ch;margin:0 auto;padding:1.25rem 1rem 4rem;border-top:4px solid var(--blood-line)}
+nav{font-size:.95rem;margin-bottom:1.5rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+a{color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
+a:hover{color:var(--text)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+h1{font-size:1.75rem;line-height:1.35;color:var(--gold);margin:1rem 0 1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--blood-line)}
+h2{font-size:1.35rem;line-height:1.4;color:var(--gold);margin:2.5rem 0 .75rem}
+h3{font-size:1.1rem;line-height:1.4;color:var(--blood);margin:1.75rem 0 .5rem}
+p,ul,ol{margin:.9rem 0}
+li{margin:.3rem 0}
+strong{color:#fff7e8}
+blockquote{margin:1.25rem 0;padding:.1rem 1rem;border-left:3px solid var(--blood-line);background:var(--panel)}
+.table-wrap{overflow-x:auto;margin:1.25rem 0}
 table{border-collapse:collapse;min-width:100%}
-th,td{border:1px solid #999;padding:.4rem .6rem;text-align:left;vertical-align:top}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
-hr{margin:2rem 0}
+th,td{overflow-wrap:anywhere;border:1px solid var(--line);padding:.5rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--panel);color:var(--gold)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;color:var(--blood);overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 </style>
 </head>
 <body>
 <main>
-<h1>POISON</h1>
+<h1>로쿠스타 / Locusta</h1>
 <section lang="ko">
 <h2>한국어</h2>
 <ul>
