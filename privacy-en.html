@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POISON Privacy Policy</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,sans-serif;line-height:1.65;font-size:16px;overflow-wrap:break-word}
+main{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem}
+nav{font-size:.9rem;margin-bottom:1rem}
+nav a{margin-right:1rem}
+h1{font-size:1.6rem;line-height:1.3}
+h2{font-size:1.3rem;margin-top:2rem}
+h3{font-size:1.1rem;margin-top:1.5rem}
+blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:3px solid #999}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;min-width:100%}
+th,td{border:1px solid #999;padding:.4rem .6rem;text-align:left;vertical-align:top}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+hr{margin:2rem 0}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="privacy-ko.html" lang="ko" hreflang="ko">한국어</a><a href="support.html">Contact</a><a href="index.html">All documents</a></nav>
+<h1>POISON Privacy Policy</h1>
+<blockquote>
+<p><strong>This is a translation of the Korean version. If it differs from the Korean version, the Korean version prevails.</strong></p>
+</blockquote>
+<p>Effective date: the app store release date (the date paid payment starts)</p>
+<p>히츠더매튜 (the "Company") treats the personal information of people who use "POISON" (the "Service") with care and complies with personal information protection laws.</p>
+<h2>1. Items collected and used, and purposes</h2>
+<p>The Service has <strong>no sign-up or login, and does not collect name, email, phone number, address, date of birth or card number.</strong> Users are distinguished only by a random identification number (UUID) issued by the server.</p>
+<h3>1-1. Information sent to and stored on the Company server (when using the revive function)</h3>
+<p>The web (itch.io) build and in-app store payment connect to the server in the revive screen flow. When you pay through a store in the app, receipt information is added to the items below.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Purpose of collection</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Random identification number (user_id, UUID)</td><td>Distinguishing users, managing revive counts</td><td>Server DB, device</td></tr>
+<tr><td>Platform type (android, ios, web)</td><td>Distinguishing the payment method</td><td>Server DB</td></tr>
+<tr><td>Challenge (run) number, start and end times, end reason (happy, bad, restart), current duel number (1 to 8), revive count</td><td>Calculating the revive price, usage statistics</td><td>Server DB</td></tr>
+<tr><td>Last access time</td><td>Calculating the retention period (1 year after the last access)</td><td>Server DB</td></tr>
+<tr><td>Purchase record: step, product number, amount (KRW), store type, order number (for the App Store, the transaction number and original transaction number), status, test flag, time</td><td>Preventing duplicate grants, confirming payment, responding to disputes</td><td>Server DB</td></tr>
+<tr><td>Connecting IP address</td><td>Limiting excessive requests</td><td>The IP used for limiting excessive requests is used only in server memory in 1-minute units and is not stored. The server is set not to keep access logs, and IPs are not left in system logs either (confirmed on the server on 2026-12-11)</td></tr>
+<tr><td>(For store payment) Purchase token</td><td>Sending payment confirmation and consume requests to Google servers</td><td>The server only sends it to Google and does not store it in the DB. Only when there is no order number, the SHA-256 hash of the token is stored in place of the order number</td></tr>
+<tr><td>(For App Store payment) Signed transaction information</td><td>Confirming the Apple signature, certificates and product, and preventing duplicate grants</td><td>The server uses it only for confirmation and does not store it in the DB. Only the transaction number and original transaction number are stored. The server also checks that the account value attached to the transaction matches the identification number (user_id) above</td></tr>
+</tbody>
+</table></div>
+<p>Items whose status as personal information is unclear (identification number, purchase record, IP) can be linked to a device or user, so they are treated as personal information.</p>
+<h3>1-2. Information stored only on the user's device and not sent to the Company</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td>revive_server.json</td><td>The identification number given by the server, the current challenge number</td></tr>
+<tr><td>lost_save.json</td><td>The duel state at the moment of losing (duel number, lives, items, revive count, cup state, last 20 lines of the record)</td></tr>
+<tr><td>opponent_model.json, ai_style.json</td><td>Numbers representing the user's play habits learned by the AI</td></tr>
+<tr><td>settings.json, audio.json</td><td>Brightness, volume, mute</td></tr>
+</tbody>
+</table></div>
+<p>This information is on the device (app data or browser storage) and is not sent to the Company server. It can be erased by deleting the app or browser data.</p>
+<h3>1-3. What is not collected</h3>
+<p>The Service does not use advertising identifiers, unique device numbers, location, contacts, camera or microphone, or analytics tools (SDKs).</p>
+<h2>2. Retention and use period</h2>
+<ul>
+<li>Payment records (purchase records): kept for <strong>5 years</strong> (based on e-commerce laws). After 5 years they are deleted automatically.</li>
+<li>Other user data (identification number, challenge progress records, last access time): deleted automatically <strong>1 year</strong> after the last time the user connected to the server. At that time the payment records are not deleted; only their link to the identification number is cut, and they remain for the 5 years above.</li>
+<li>Server backups: daily DB backups are deleted after 14 days. Deleted information may remain in backups for <strong>up to 14 days</strong>.</li>
+<li>Files saved on the device: they remain on the device until the user erases app or browser data.</li>
+</ul>
+<h2>3. Provision to third parties and outsourcing of processing</h2>
+<p>The Company does not sell personal information to third parties or provide it at will. However, the following outside operators are involved in providing the Service.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Involvement</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Google (Google Play)</td><td>In-app payment, receipt confirmation and consumption</td><td>Payment information is managed by Google, and the Company does not receive cards or names</td></tr>
+<tr><td>Apple (App Store)</td><td>In-app payment, transaction (receipt) confirmation</td><td>Payment information is managed by Apple, and the Company does not receive cards or names. What the Company server sends to Apple is only a certificate revocation check for confirming the transaction and, if a lookup key is set, the transaction number (to look up the transaction status)</td></tr>
+<tr><td>itch.io</td><td>Web build hosting</td><td>itch.io may process connection information under its own policy</td></tr>
+<tr><td>Server hosting: Oracle Cloud, DuckDNS (domain)</td><td>Operating the payment server</td><td></td></tr>
+</tbody>
+</table></div>
+<p>An exception applies when investigative agencies and the like lawfully request information under law.</p>
+<h2>4. Destruction</h2>
+<p>When the retention period ends or the purpose of processing is achieved, the information is destroyed without delay. DB information is deleted by a method that cannot be recovered. Information past the period in 2 above is deleted automatically by the server once a day.</p>
+<h2>5. Rights of users</h2>
+<p>A user may at any time request access to, correction of, deletion of, or suspension of processing of their information. Because the Company does not collect name or email, <strong>identity can be confirmed only through the identification number (user_id) on the device.</strong> Deletion requests are received at the contact below (hitsthematthew@gmail.com) and handled by the operator. On deletion, the identification number and the challenge and revive progress records are erased, and the payment records remain, with their link to the user cut, for the legal retention period (5 years). For requests that need the identification number, the user must provide the <code>user_id</code> in <code>revive_server.json</code>. How to request: hitsthematthew@gmail.com. Processing period: within 10 days from the day the request is received.</p>
+<h2>6. Security measures</h2>
+<ul>
+<li>Server communication uses HTTPS only (the game accepts only https addresses).</li>
+<li>The server limits request size and count, and the payment DB is set to be accessible only from a server-only account.</li>
+<li>Files saved on the user's device are treated as untrusted input, and are read after their format and range are checked.</li>
+</ul>
+<h2>7. Children and teenagers</h2>
+<p>The Service does not collect age or date of birth. The personal information the Service collects directly is only that in 1-1 above. Because it does not collect the name, contact details or the like of children under 14 (만 14세 미만), no separate legal-representative consent procedure is provided.</p>
+<p>Restriction of payments by minors is left to the guardian settings (parental controls) of Apple and Google, and a minor must obtain the consent of a legal representative to make a payment, and a payment without consent can be cancelled (Terms of Service, refund guide). The content rating of the game is obtained through the store questionnaire (self-rating).</p>
+<h2>8. Cookies and automatic collection tools</h2>
+<p>The game itself does not use cookies. The web build uses browser storage, and itch.io may use cookies.</p>
+<h2>9. Personal information protection officer and contact</h2>
+<ul>
+<li>Personal information protection officer: 김병수</li>
+<li>Email: hitsthematthew@gmail.com</li>
+<li>Reporting infringement: the Personal Information Infringement Report Center (개인정보침해신고센터), the Personal Information Dispute Mediation Committee (개인정보분쟁조정위원회), etc.</li>
+</ul>
+<h2>10. Changes</h2>
+<p>When the policy changes, it is announced on the Service screen or the store page 7 days before taking effect (30 days before for important changes).</p>
+</main>
+</body>
+</html>
