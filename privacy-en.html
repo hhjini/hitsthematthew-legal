@@ -39,7 +39,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <p>Effective date: the app store release date</p>
 <p>히츠더매튜 (the "Company") treats the personal information of people who use "POISON" (the "Service") with care and complies with personal information protection laws.</p>
 <h2>1. Items collected and used, and purposes</h2>
-<p>The Service has <strong>no sign-up or login, and does not collect name, email, phone number, address, date of birth or card number.</strong> Payment for the app purchase is processed by the store, and the Company does not receive payment information. Users are distinguished only by a random identification number (UUID) issued by the server.</p>
+<p>The Service has <strong>no sign-up or login, and does not collect name, email, phone number, address, date of birth or card number.</strong> Payment for the app purchase is processed by the store, and the Company does not receive payment information. Users are distinguished only by a random identification number (UUID) issued by the server. However, a <strong>nickname</strong> to be shown on the ranking board can be entered by the user if they want to (it need not be a real name, and the game can be played without choosing one).</p>
 <h3>1-1. Information sent to and stored on the Company server</h3>
 <p>The app and the web (itch.io) build connect to the server to get an identification number and leave challenge records. Because there is no payment inside the app, no payment information goes to the server.</p>
 <div class="table-wrap"><table>
@@ -49,25 +49,30 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <tr><td>Platform type (android, ios, web)</td><td>Distinguishing the platform</td><td>Server DB</td></tr>
 <tr><td>Challenge (run) number, start and end times, end reason (happy, bad, restart), current duel number (1 to 8)</td><td>Challenge records, usage statistics</td><td>Server DB</td></tr>
 <tr><td>Last access time</td><td>Calculating the retention period (1 year after the last access)</td><td>Server DB</td></tr>
+<tr><td>Nickname (typed in by the user, optional)</td><td>Showing it on the ranking board, handling unfair play, impersonation and profanity</td><td>Server DB</td></tr>
+<tr><td>Ranking record: duel number reached, second-ranking criterion value (the life difference in the last duel = the user's lives minus the opponent's lives), time of the record, platform</td><td>Providing the ranking, handling unfair records</td><td>Server DB</td></tr>
 <tr><td>Connecting IP address</td><td>Limiting excessive requests</td><td>The IP used for limiting excessive requests is used only in server memory in 1-minute units and is not stored. The server is set not to keep access logs, and IPs are not left in system logs either (confirmed on the server on 2026-12-11)</td></tr>
 </tbody>
 </table></div>
 <p>Items whose status as personal information is unclear (identification number, IP) can be linked to a device or user, so they are treated as personal information.</p>
-<h3>1-2. Information stored only on the user's device and not sent to the Company</h3>
+<h3>1-2. Information shown to other users</h3>
+<p>The nickname and the ranking record (duel number reached, life difference, time of the record) are <strong>shown to other users through the ranking board.</strong> The identification number (user_id) is not made public. We recommend not putting personal information such as your name or contact details in a nickname. If no nickname is chosen, a default name (for example "Guest 1234") is shown. If the app is deleted and installed again, the user starts as a new user and the earlier nickname and ranking record do not carry over. Records from the free web (itch.io) test build are not put on the public ranking and may be shown only on a test ranking.</p>
+<h3>1-3. Information stored only on the user's device and not sent to the Company</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>File</th><th>Content</th></tr></thead>
 <tbody>
-<tr><td>revive_server.json</td><td>The identification number given by the server, the current challenge number</td></tr>
+<tr><td>rank_server.json</td><td>The identification number and default-name number given by the server, ranking records not yet sent to the server (removed once sent, at most 7 days)</td></tr>
 <tr><td>opponent_model.json, ai_style.json</td><td>Numbers representing the user's play habits learned by the AI</td></tr>
 <tr><td>settings.json, audio.json</td><td>Brightness, volume, mute</td></tr>
 </tbody>
 </table></div>
 <p>This information is on the device (app data or browser storage) and is not sent to the Company server. It can be erased by deleting the app or browser data.</p>
-<h3>1-3. What is not collected</h3>
+<h3>1-4. What is not collected</h3>
 <p>The Service does not use advertising identifiers, unique device numbers, location, contacts, camera or microphone, or analytics tools (SDKs).</p>
 <h2>2. Retention and use period</h2>
 <ul>
-<li>Other user data (identification number, challenge progress records, last access time): deleted automatically <strong>1 year</strong> after the last time the user connected to the server.</li>
+<li>Other user data (identification number, nickname, ranking record, challenge progress records, last access time): deleted automatically <strong>1 year</strong> after the last time the user connected to the server. Once a nickname is deleted, other users can use it.</li>
+<li>Identification key of a reverted nickname: when the operator reverts an inappropriate nickname, to stop that user from taking the same name again, the Company keeps an identification key made from that nickname (a value with upper/lower case and easily confused characters treated as the same; it is not encrypted) together with that user's identification number for <strong>90 days</strong>, and deletes it automatically after 90 days.</li>
 <li>Server backups: daily DB backups are deleted after 14 days. Deleted information may remain in backups for <strong>up to 14 days</strong>.</li>
 <li>Files saved on the device: they remain on the device until the user erases app or browser data.</li>
 </ul>
@@ -86,7 +91,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <h2>4. Destruction</h2>
 <p>When the retention period ends or the purpose of processing is achieved, the information is destroyed without delay. DB information is deleted by a method that cannot be recovered. Information past the period in 2 above is deleted automatically by the server once a day.</p>
 <h2>5. Rights of users</h2>
-<p>A user may at any time request access to, correction of, deletion of, or suspension of processing of their information. Because the Company does not collect name or email, <strong>identity can be confirmed only through the identification number (user_id) on the device.</strong> Deletion requests are received at the contact below (hitsthematthew@gmail.com) and handled by the operator. On deletion, the identification number and the challenge progress records are erased. For requests that need the identification number, the user must provide the <code>user_id</code> in <code>revive_server.json</code>. How to request: hitsthematthew@gmail.com. Processing period: within 10 days from the day the request is received.</p>
+<p>A user may at any time request access to, correction of, deletion of, or suspension of processing of their information. Because the Company does not collect name or email, <strong>identity can be confirmed only through the identification number (user_id) on the device.</strong> Deletion requests are received at the contact below (hitsthematthew@gmail.com) and handled by the operator. On deletion, the identification number, nickname, ranking record, and challenge progress records are erased, and the ranking record disappears from the ranking board. If the app was deleted and installed again, the user got a new identification number, so a deletion request is hard to make without the earlier identification number on the device (that information is deleted automatically after 1 year without access). For requests that need the identification number, the user must provide the <code>user_id</code> in <code>rank_server.json</code>. How to request: hitsthematthew@gmail.com. Processing period: within 10 days from the day the request is received.</p>
 <h2>6. Security measures</h2>
 <ul>
 <li>Server communication uses HTTPS only (the game accepts only https addresses).</li>
@@ -94,7 +99,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <li>Files saved on the user's device are treated as untrusted input, and are read after their format and range are checked.</li>
 </ul>
 <h2>7. Children and teenagers</h2>
-<p>The Service does not collect age or date of birth. The personal information the Service collects directly is only that in 1-1 above. Because it does not collect the name, contact details or the like of children under 14 (만 14세 미만), no separate legal-representative consent procedure is provided.</p>
+<p>The Service does not collect age or date of birth. The personal information the Service collects directly is only that in 1-1 above. The nickname is chosen by the user, and the Service does not ask for a name or contact details. Because it does not collect the name, contact details or the like of children under 14 (만 14세 미만), no separate legal-representative consent procedure is provided.</p>
 <p>Restriction of app purchases by minors is left to the guardian settings (parental controls) of Apple and Google, and a minor must obtain the consent of a legal representative to buy the app, and a payment without consent can be cancelled (Terms of Service, refund guide). The content rating of the game is obtained through the store questionnaire (self-rating).</p>
 <h2>8. Cookies and automatic collection tools</h2>
 <p>The game itself does not use cookies. The web build uses browser storage, and itch.io may use cookies.</p>

@@ -57,7 +57,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <li>The user duels an AI opponent eight times in a row. The user's 3 lives and 4 items carry over through all eight duels. If the user wins all eight, an ending plays; if the lives run out, the user starts over from the beginning.</li>
 <li>The opponent is a computer program that acts according to rules, and does not change its strength or the cup arrangement depending on the user.</li>
 <li>The Service may be provided as an app (Android, iOS) and on the web (itch.io), and available functions may differ by platform. The web build is a free test build.</li>
-<li>The Company may change or suspend all or part of the Service when needed for operational or technical reasons. Important changes that are unfavorable to users are announced in advance under Article 13.</li>
+<li>The Company may change or suspend all or part of the Service when needed for operational or technical reasons. Important changes that are unfavorable to users are announced in advance under Article 14.</li>
 </ol>
 <h2>Article 4 (Effect and amendment of the Terms)</h2>
 <ol>
@@ -67,9 +67,9 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 </ol>
 <h2>Article 5 (Use agreement and users)</h2>
 <ol>
-<li>The Service has no sign-up or login. On first launch, the server creates a random identification number (UUID) and stores it on the device; name, email and phone number are not collected. (See the Privacy Policy for the items collected in detail.)</li>
+<li>The Service has no sign-up or login. On first launch, the server creates a random identification number (UUID) and stores it on the device; name, email and phone number are not collected. A nickname to be shown on the ranking board is set only if the user wants to (Article 9), and need not be a real name. (See the Privacy Policy for the items collected in detail.)</li>
 <li>The Service does not collect age or date of birth. Restriction of app purchases by minors is left to the guardian settings (parental controls) of Apple and Google.</li>
-<li><strong>A minor must obtain the consent of a legal representative to buy the app, and a payment made without consent can be cancelled.</strong> For the detailed procedure, follow Article 9 and the refund guide document.</li>
+<li><strong>A minor must obtain the consent of a legal representative to buy the app, and a payment made without consent can be cancelled.</strong> For the detailed procedure, follow Article 10 and the refund guide document.</li>
 <li>The content rating of the Service is obtained through the store questionnaire (self-rating).</li>
 </ol>
 <h2>Article 6 (Paid app)</h2>
@@ -87,27 +87,51 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <li>Send an abnormally large number of requests to the server, or buy the app with another person's payment method</li>
 <li>Redistribute or copy the Service without permission for commercial purposes</li>
 <li>Infringe the rights of the Company or a third party, or violate laws</li>
+<li>Break the nickname rules in Article 9, or obtain or raise a ranking record by unfair means such as tampering, automation programs or multiple accounts</li>
 </ol>
 <p>When a violation is confirmed, the Company may issue a warning or restrict use.</p>
 <h2>Article 8 (Records and saved data)</h2>
 <ol>
 <li><strong>Progress and settings are saved on the user's device.</strong> The files saved on the device are as follows.
 <ul>
-<li>The identification number created by the server and the current challenge number (<code>revive_server.json</code>, when connecting to the server)</li>
+<li>The identification number and default-name number created by the server, and ranking records not yet sent (<code>rank_server.json</code>, when connecting to the server)</li>
 <li>Numbers for the user's play habits learned by the AI (<code>opponent_model.json</code>, <code>ai_style.json</code>)</li>
 <li>Brightness and volume settings (<code>settings.json</code>, <code>audio.json</code>)</li>
 </ul>
 </li>
 <li>Duel progress is not saved. If the app is closed in the middle of a duel, the progress of that duel is not saved.</li>
-<li>When the app is deleted, the device is reset, browser data is deleted, or the device is changed, data saved on the device may be lost, and because the Service has no login, it cannot move data to another device. In these cases, <strong>progress, the identification number, the habits learned by the AI, and settings</strong> cannot be recovered. The app purchase record remains in the store account, and downloading again follows Article 6, paragraph 4.</li>
+<li>When the app is deleted, the device is reset, browser data is deleted, or the device is changed, data saved on the device may be lost, and because the Service has no login, it cannot move data to another device. In these cases, <strong>progress, the identification number (including the nickname and ranking record tied to it), the habits learned by the AI, and settings</strong> cannot be recovered. The app purchase record remains in the store account, and downloading again follows Article 6, paragraph 4.</li>
 <li>The Company is not responsible for data saved on the device that is lost through the user's fault or device problems.</li>
 </ol>
-<h2>Article 9 (Refunds and cancellation)</h2>
+<h2>Article 9 (Nicknames, rankings and reports)</h2>
+<ol>
+<li>The Service may provide a ranking board that compares the results of the eight consecutive duels with other users. Users are ranked by the highest duel number reached; if that is equal, by the larger life difference in the last duel (the user's lives minus the opponent's lives); and if both are equal, they are shown at the same rank (a shared rank). Each user appears on the ranking with their single best record only.</li>
+<li>A user may choose a nickname to be shown on the ranking board. If none is chosen, a default name (for example "Guest 1234") is shown. A nickname must follow these rules.
+<ul>
+<li>It is 2 to 10 characters long and may use only complete Korean syllables, English letters and digits. Spaces, emoji, special symbols, names made only of single Korean consonants or vowels, and names made only of digits are not allowed.</li>
+<li>A nickname already used by another user (the same, ignoring English letter case) cannot be used.</li>
+<li>Profanity, and names that impersonate the operator, the official service or characters of the game, cannot be used. The Service blocks such names and, when one is blocked, only says "this name cannot be used" without saying which word caused it.</li>
+<li>A nickname, once set, can be changed only once every 7 days.</li>
+</ul>
+</li>
+<li>The nickname and the ranking record (the duel number reached, the life difference in the last duel, the time of the record and so on) are shown to other users through the ranking board. Users must take care not to put personal information such as their name or contact details in a nickname.</li>
+<li>The ranking is calculated by the server under rules set by the Service. The server may filter out records that make no sense and may limit how often records can be submitted. Records from the free web (itch.io) test build are not put on the public ranking and may be shown only on a test ranking. A game started while unable to connect to the server may not appear on the ranking.</li>
+<li>A user who finds an inappropriate nickname or an unfair record on the ranking board may report it to the contact address (hitsthematthew@gmail.com). The Company reviews and handles reports, and may not reply to each report individually.</li>
+<li>The Company may, without prior notice to the user, change a nickname to the default name or delete it, and may delete a record or remove it from the ranking, in the following cases. When a record obtained by unfair means is confirmed, use may also be restricted (Article 7).
+<ul>
+<li>The nickname breaks the rules in paragraph 2 or makes other users uncomfortable</li>
+<li>Records that appear to have been obtained by tampering or unfair means, records the server filtered out, and unfair records confirmed through reports</li>
+<li>A new ranking board is opened because records can no longer be compared, for example after a rule change</li>
+</ul>
+</li>
+<li>If the app is deleted and installed again, or the device is changed, the user starts as a new user, and the earlier nickname and ranking record do not carry over.</li>
+</ol>
+<h2>Article 10 (Refunds and cancellation)</h2>
 <ol>
 <li>Payment cancellation and refunds for the app purchase follow the separate document "Refund and Cancellation Policy".</li>
 <li>If the user bought the app but cannot use it normally because of a Service error, the user may notify hitsthematthew@gmail.com, and after checking, the Company fixes the problem or guides the user through the refund procedure.</li>
 </ol>
-<h2>Article 10 (Company's responsibility and exemption)</h2>
+<h2>Article 11 (Company's responsibility and exemption)</h2>
 <ol>
 <li>The Company strives to provide the Service reliably in accordance with laws and these Terms.</li>
 <li>When the Company cannot provide the Service for reasons beyond its control, such as natural disasters or failures of communications, stores or hosting, its responsibility may be reduced or absent. However, this does not apply to the Company's intent or gross negligence.</li>
@@ -115,13 +139,13 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <li>The Company is not responsible for damage the user suffers by violating the Terms, or damage caused by problems with the user's device or network.</li>
 <li>This article does not limit the rights of users set by consumer protection laws.</li>
 </ol>
-<h2>Article 11 (User obligations)</h2>
+<h2>Article 12 (User obligations)</h2>
 <p>Users must manage their own devices and store accounts. A minor must obtain the consent of a legal representative to buy the app, and how a payment made without consent is handled follows the refund document.</p>
-<h2>Article 12 (Copyright)</h2>
+<h2>Article 13 (Copyright)</h2>
 <p>Rights to the Service's program, artwork, music and text belong to the Company or the rightful rights holders. The terms of use of external materials used in the Service (such as the font Galmuri11) follow the license of each material.</p>
-<h2>Article 13 (Notices)</h2>
+<h2>Article 14 (Notices)</h2>
 <p>The Company notifies users through in-game notices and the app store description page.</p>
-<h2>Article 14 (Dispute resolution and governing law)</h2>
+<h2>Article 15 (Dispute resolution and governing law)</h2>
 <ol>
 <li>Disputes between the Company and a user are first discussed by contacting hitsthematthew@gmail.com.</li>
 <li>If no agreement is reached, the user may apply for mediation to a dispute mediation body such as the Korea Consumer Agency (한국소비자원) or the Korea Content Dispute Resolution Committee (한국콘텐츠분쟁조정위원회).</li>
